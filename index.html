@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const embedded = window.self !== window.top || params.get('embedded') === '1';
+        const theme = params.get('theme');
+        const language = params.get('lang');
+
+        if (embedded) document.documentElement.classList.add('tool-matrix-embedded');
+        if (theme === 'light' || theme === 'dark') {
+          localStorage.setItem('vueuse-color-scheme', theme);
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        }
+        if (language === 'en' || language === 'zh') {
+          localStorage.setItem('locale', language);
+          document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" href="favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,7 +42,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <link rel="mask-icon" href="safari-pinned-tab.svg" color="#18a058" />
     <meta name="msapplication-TileColor" content="#da532c" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#3b82f6" />
 
     <meta property="og:url" content="https://it-tools.tech/" />
     <meta property="og:type" content="website" />

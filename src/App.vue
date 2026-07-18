@@ -12,12 +12,39 @@ const styleStore = useStyleStore();
 const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
 const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrides : lightThemeOverrides));
 
-const { locale } = useI18n();
+const { availableLocales, locale } = useI18n();
+const storedLocale = useStorage('locale', locale.value);
 
 syncRef(
   locale,
-  useStorage('locale', locale),
+  storedLocale,
 );
+
+function applyToolMatrixTheme(value: unknown) {
+  if (value !== 'light' && value !== 'dark') return;
+  styleStore.isDarkTheme = value === 'dark';
+  document.documentElement.dataset.theme = value;
+  document.documentElement.style.colorScheme = value;
+}
+
+function applyToolMatrixLanguage(value: unknown) {
+  if (typeof value !== 'string' || !availableLocales.includes(value)) return;
+  locale.value = value;
+  storedLocale.value = value;
+  document.documentElement.lang = value === 'zh' ? 'zh-CN' : value;
+}
+
+function handleToolMatrixMessage(event: MessageEvent) {
+  if (event.data?.type === 'tool-matrix-theme') {
+    applyToolMatrixTheme(event.data.theme);
+  }
+  if (event.data?.type === 'tool-matrix-language') {
+    applyToolMatrixLanguage(event.data.language);
+  }
+}
+
+onMounted(() => window.addEventListener('message', handleToolMatrixMessage));
+onBeforeUnmount(() => window.removeEventListener('message', handleToolMatrixMessage));
 </script>
 
 <template>
@@ -38,6 +65,11 @@ body {
   min-height: 100%;
   margin: 0;
   padding: 0;
+  background: #f8fafc;
+}
+
+html.dark body {
+  background: #020817;
 }
 
 html {
@@ -48,5 +80,9 @@ html {
 
 * {
   box-sizing: border-box;
+}
+
+html.tool-matrix-embedded body {
+  overflow: hidden;
 }
 </style>

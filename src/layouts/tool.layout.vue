@@ -73,27 +73,27 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
 }
 
 .tool-layout {
-  max-width: 600px;
+  max-width: 720px;
   margin: 0 auto;
   box-sizing: border-box;
 
   .tool-header {
-    padding: 40px 0;
+    padding: 32px 0;
     width: 100%;
 
     .n-h1 {
       opacity: 0.9;
       font-size: 40px;
-      font-weight: 400;
+      font-weight: 700;
       margin: 0;
       line-height: 1;
     }
 
     .separator {
-      width: 200px;
+      width: 120px;
       height: 2px;
-      background: rgb(161, 161, 161);
-      opacity: 0.2;
+      background: linear-gradient(90deg, #2563eb, #22d3ee);
+      opacity: 0.7;
 
       margin: 10px 0;
     }

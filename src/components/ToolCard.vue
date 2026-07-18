@@ -10,9 +10,9 @@ const theme = useThemeVars();
 
 <template>
   <router-link :to="tool.path" class="decoration-none">
-    <c-card class="h-full transition transition-duration-0.5s !border-2px !hover:border-primary">
+    <c-card class="tool-card h-full">
       <div flex items-center justify-between>
-        <n-icon class="text-neutral-400 dark:text-neutral-600" size="40" :component="tool.icon" />
+        <n-icon class="tool-icon" size="40" :component="tool.icon" />
 
         <div flex items-center gap-8px>
           <div
@@ -39,3 +39,21 @@ const theme = useThemeVars();
     </c-card>
   </router-link>
 </template>
+
+<style scoped lang="less">
+.tool-card {
+  height: 100%;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: v-bind('theme.primaryColor') !important;
+    box-shadow: 0 22px 48px -30px v-bind('theme.primaryColor');
+  }
+}
+
+.tool-icon {
+  color: v-bind('theme.primaryColor');
+  opacity: 0.9;
+}
+</style>

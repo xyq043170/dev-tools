@@ -17,6 +17,8 @@ import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
+const params = new URLSearchParams(window.location.search);
+const isEmbedded = window.self !== window.top || params.get('embedded') === '1';
 const version = config.app.version;
 const commitSha = config.app.lastCommitSha.slice(0, 7);
 
@@ -33,13 +35,13 @@ const tools = computed<ToolCategory[]>(() => [
 </script>
 
 <template>
-  <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen }">
+  <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen, embedded: isEmbedded }">
     <template #sider>
       <RouterLink to="/" class="hero-wrapper">
         <HeroGradient class="gradient" />
         <div class="text-wrapper">
           <div class="title">
-            IT - TOOLS
+            DEV TOOLS
           </div>
           <div class="divider" />
           <div class="subtitle">
@@ -49,7 +51,7 @@ const tools = computed<ToolCategory[]>(() => [
       </RouterLink>
 
       <div class="sider-content">
-        <div v-if="styleStore.isSmallScreen" flex flex-col items-center>
+        <div v-if="styleStore.isSmallScreen && !isEmbedded" flex flex-col items-center>
           <locale-selector w="90%" />
 
           <div flex justify-center>
@@ -59,7 +61,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <CollapsibleToolMenu :tools-by-category="tools" />
 
-        <div class="footer">
+        <div v-if="!isEmbedded" class="footer">
           <div>
             IT-Tools
 
@@ -114,13 +116,13 @@ const tools = computed<ToolCategory[]>(() => [
 
         <command-palette />
 
-        <locale-selector v-if="!styleStore.isSmallScreen" />
+        <locale-selector v-if="!styleStore.isSmallScreen && !isEmbedded" />
 
         <div>
-          <NavbarButtons v-if="!styleStore.isSmallScreen" />
+          <NavbarButtons v-if="!styleStore.isSmallScreen && !isEmbedded" />
         </div>
 
-        <c-tooltip position="bottom" :tooltip="$t('home.support')">
+        <c-tooltip v-if="!isEmbedded" position="bottom" :tooltip="$t('home.support')">
           <c-button
             round
             href="https://www.buymeacoffee.com/cthmsst"
@@ -153,8 +155,7 @@ const tools = computed<ToolCategory[]>(() => [
 // }
 
 .support-button {
-  background: rgb(37, 99, 108);
-  background: linear-gradient(48deg, rgba(37, 99, 108, 1) 0%, rgba(59, 149, 111, 1) 60%, rgba(20, 160, 88, 1) 100%);
+  background: linear-gradient(48deg, #1d4ed8 0%, #2563eb 60%, #0891b2 100%);
   color: #fff !important;
   transition: padding ease 0.2s !important;
 
@@ -175,6 +176,10 @@ const tools = computed<ToolCategory[]>(() => [
 .sider-content {
   padding-top: 160px;
   padding-bottom: 200px;
+}
+
+.embedded .sider-content {
+  padding-bottom: 40px;
 }
 
 .hero-wrapper {

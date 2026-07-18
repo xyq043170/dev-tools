@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { NIcon, useThemeVars } from 'naive-ui';
+import { NIcon } from 'naive-ui';
 
 import { RouterLink } from 'vue-router';
 import { Heart, Home2, Menu2 } from '@vicons/tabler';
@@ -15,7 +15,6 @@ import { useToolStore } from '@/tools/tools.store';
 import { useTracker } from '@/modules/tracker/tracker.services';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 
-const themeVars = useThemeVars();
 const styleStore = useStyleStore();
 const params = new URLSearchParams(window.location.search);
 const isEmbedded = window.self !== window.top || params.get('embedded') === '1';
@@ -39,15 +38,6 @@ const tools = computed<ToolCategory[]>(() => [
     <template #sider>
       <RouterLink v-if="!isEmbedded" to="/" class="hero-wrapper">
         <HeroGradient class="gradient" />
-        <div class="text-wrapper">
-          <div class="title">
-            DEV TOOLS
-          </div>
-          <div class="divider" />
-          <div class="subtitle">
-            {{ $t('home.subtitle') }}
-          </div>
-        </div>
       </RouterLink>
 
       <div class="sider-content">
@@ -195,30 +185,5 @@ const tools = computed<ToolCategory[]>(() => [
     margin-top: -65px;
   }
 
-  .text-wrapper {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    top: 16px;
-    color: #fff;
-
-    .title {
-      font-size: 25px;
-      font-weight: 600;
-    }
-
-    .divider {
-      width: 50px;
-      height: 2px;
-      border-radius: 4px;
-      background-color: v-bind('themeVars.primaryColor');
-      margin: 0 auto 5px;
-    }
-
-    .subtitle {
-      font-size: 16px;
-    }
-  }
 }
 </style>

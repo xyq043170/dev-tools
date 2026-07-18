@@ -37,7 +37,7 @@ const tools = computed<ToolCategory[]>(() => [
 <template>
   <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen, embedded: isEmbedded }">
     <template #sider>
-      <RouterLink to="/" class="hero-wrapper">
+      <RouterLink v-if="!isEmbedded" to="/" class="hero-wrapper">
         <HeroGradient class="gradient" />
         <div class="text-wrapper">
           <div class="title">
@@ -59,7 +59,7 @@ const tools = computed<ToolCategory[]>(() => [
           </div>
         </div>
 
-        <CollapsibleToolMenu :tools-by-category="tools" />
+        <CollapsibleToolMenu :tools-by-category="tools" :hide-category-headings="isEmbedded" />
 
         <div v-if="!isEmbedded" class="footer">
           <div>
@@ -179,6 +179,7 @@ const tools = computed<ToolCategory[]>(() => [
 }
 
 .embedded .sider-content {
+  padding-top: 12px;
   padding-bottom: 40px;
 }
 

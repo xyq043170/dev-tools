@@ -5,7 +5,13 @@ import { RouterLink, useRoute } from 'vue-router';
 import MenuIconItem from './MenuIconItem.vue';
 import type { Tool, ToolCategory } from '@/tools/tools.types';
 
-const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[] }>(), { toolsByCategory: () => [] });
+const props = withDefaults(defineProps<{
+  toolsByCategory?: ToolCategory[]
+  hideCategoryHeadings?: boolean
+}>(), {
+  toolsByCategory: () => [],
+  hideCategoryHeadings: false,
+});
 const { toolsByCategory } = toRefs(props);
 const route = useRoute();
 
@@ -32,7 +38,7 @@ function toggleCategoryCollapse({ name }: { name: string }) {
 const menuOptions = computed(() =>
   toolsByCategory.value.map(({ name, components }) => ({
     name,
-    isCollapsed: collapsedCategories.value[name],
+    isCollapsed: props.hideCategoryHeadings ? false : collapsedCategories.value[name],
     tools: components.map(tool => ({
       label: makeLabel(tool),
       icon: makeIcon(tool),
@@ -45,8 +51,8 @@ const themeVars = useThemeVars();
 </script>
 
 <template>
-  <div v-for="{ name, tools, isCollapsed } of menuOptions" :key="name">
-    <div ml-6px mt-12px flex cursor-pointer items-center op-60 @click="toggleCategoryCollapse({ name })">
+  <div v-for="{ name, tools, isCollapsed } of menuOptions" :key="name" :class="{ compact: hideCategoryHeadings }">
+    <div v-if="!hideCategoryHeadings" ml-6px mt-12px flex cursor-pointer items-center op-60 @click="toggleCategoryCollapse({ name })">
       <span :class="{ 'rotate-0': isCollapsed, 'rotate-90': !isCollapsed }" text-16px lh-1 op-50 transition-transform>
         <icon-mdi-chevron-right />
       </span>
@@ -56,9 +62,9 @@ const themeVars = useThemeVars();
       </span>
     </div>
 
-    <n-collapse-transition :show="!isCollapsed">
+    <n-collapse-transition :show="hideCategoryHeadings || !isCollapsed">
       <div class="menu-wrapper">
-        <div class="toggle-bar" @click="toggleCategoryCollapse({ name })" />
+        <div v-if="!hideCategoryHeadings" class="toggle-bar" @click="toggleCategoryCollapse({ name })" />
 
         <n-menu
           class="menu"
@@ -110,5 +116,9 @@ const themeVars = useThemeVars();
       opacity: 0.5;
     }
   }
+}
+
+.compact .menu-wrapper .menu {
+  margin-bottom: 0;
 }
 </style>

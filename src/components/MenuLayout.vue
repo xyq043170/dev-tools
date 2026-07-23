@@ -42,8 +42,8 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
   ::v-deep(.n-layout-scroll-container) {
     padding: 26px;
     background:
-      radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.11), transparent 34rem),
-      radial-gradient(circle at 82% 100%, rgba(34, 211, 238, 0.08), transparent 30rem);
+      radial-gradient(circle at 18% 0%, rgba(120, 207, 165, 0.18), transparent 34rem),
+      radial-gradient(circle at 82% 100%, rgba(37, 99, 235, 0.08), transparent 30rem);
   }
 }
 

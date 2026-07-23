@@ -43,17 +43,23 @@ const theme = useThemeVars();
 <style scoped lang="less">
 .tool-card {
   height: 100%;
+  min-height: 172px;
+  border-radius: 16px;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 
   &:hover {
     transform: translateY(-3px);
-    border-color: v-bind('theme.primaryColor') !important;
-    box-shadow: 0 22px 48px -30px v-bind('theme.primaryColor');
+    border-color: rgba(120, 207, 165, 0.75) !important;
+    box-shadow: 0 18px 40px -28px rgba(23, 22, 20, 0.4);
   }
 }
 
 .tool-icon {
-  color: v-bind('theme.primaryColor');
-  opacity: 0.9;
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 12px;
+  color: #176b49;
+  background: rgba(120, 207, 165, 0.42);
+  opacity: 1;
 }
 </style>

@@ -65,11 +65,11 @@ body {
   min-height: 100%;
   margin: 0;
   padding: 0;
-  background: #f8fafc;
+  background: #f6f4ef;
 }
 
 html.dark body {
-  background: #020817;
+  background: #151412;
 }
 
 html {

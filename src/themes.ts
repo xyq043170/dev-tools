@@ -5,22 +5,22 @@ export const lightThemeOverrides: GlobalThemeOverrides = {
     primaryColor: '#2563eb',
     primaryColorHover: '#1d4ed8',
     primaryColorPressed: '#1e40af',
-    primaryColorSuppl: '#0891b2',
-    borderRadius: '12px',
+    primaryColorSuppl: '#78cfa5',
+    borderRadius: '14px',
   },
   Menu: {
     itemHeight: '32px',
   },
 
   Layout: {
-    color: '#f8fafc',
-    siderColor: 'rgba(255, 255, 255, 0.9)',
-    siderBorderColor: 'rgba(37, 99, 235, 0.12)',
+    color: '#f6f4ef',
+    siderColor: 'rgba(255, 255, 255, 0.94)',
+    siderBorderColor: '#dfdcd4',
   },
 
   Card: {
-    color: 'rgba(255, 255, 255, 0.86)',
-    borderColor: 'rgba(37, 99, 235, 0.14)',
+    color: '#ffffff',
+    borderColor: '#dfdcd4',
   },
 
   AutoComplete: {
@@ -35,8 +35,8 @@ export const darkThemeOverrides: GlobalThemeOverrides = {
     primaryColor: '#3b82f6',
     primaryColorHover: '#60a5fa',
     primaryColorPressed: '#2563eb',
-    primaryColorSuppl: '#22d3ee',
-    borderRadius: '12px',
+    primaryColorSuppl: '#78cfa5',
+    borderRadius: '14px',
   },
 
   Notification: {
@@ -54,14 +54,14 @@ export const darkThemeOverrides: GlobalThemeOverrides = {
   },
 
   Layout: {
-    color: '#020817',
-    siderColor: 'rgba(7, 20, 45, 0.94)',
-    siderBorderColor: 'rgba(96, 165, 250, 0.16)',
+    color: '#151412',
+    siderColor: 'rgba(24, 23, 21, 0.96)',
+    siderBorderColor: '#34322e',
   },
 
   Card: {
-    color: 'rgba(7, 20, 45, 0.86)',
-    borderColor: 'rgba(96, 165, 250, 0.18)',
+    color: '#1c1b19',
+    borderColor: '#34322e',
   },
 
   Table: {

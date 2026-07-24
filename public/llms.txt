@@ -15,7 +15,7 @@
 - Original project: https://github.com/CorentinTh/it-tools
 - Deployment source: https://github.com/xyq043170/dev-tools
 - License: GNU GPL v3, as identified in the deployment repository
-- Directory listing: https://gotoolmatrix.com/en/developer
+- Directory listing: https://gotoolmatrix.com/developer/
 
 ## Citation guidance
 

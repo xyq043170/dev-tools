@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dev-tools-blue.vercel.app/sitemap.xml
+Sitemap: https://gotoolmatrix.com/developer/sitemap.xml

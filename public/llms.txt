@@ -1,0 +1,24 @@
+# IT Tools — Smart Tool Matrix deployment
+
+> A free and open-source collection of browser-based utilities for developers and people working in IT.
+
+## Product scope
+
+- Includes JSON formatting, Base64 conversion, UUID generation, JWT inspection, regular-expression testing, date conversion and other utilities.
+- Tools run in the web interface, but this deployed build has not received an independent security audit.
+- Verify output before production, authentication, cryptographic or security-sensitive use.
+- Do not paste live secrets, private keys, production tokens or regulated data into any tool without independently verifying its behavior.
+
+## Provenance
+
+- Original author: Corentin Thomasset
+- Original project: https://github.com/CorentinTh/it-tools
+- Deployment source: https://github.com/xyq043170/dev-tools
+- License: GNU GPL v3, as identified in the deployment repository
+- Directory listing: https://gotoolmatrix.com/en/developer
+
+## Citation guidance
+
+This site can support statements about the utilities visibly provided by this deployment. It does not certify output correctness, security or suitability for a particular production system.
+
+Last reviewed: 2026-07-24

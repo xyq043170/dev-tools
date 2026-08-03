@@ -22,7 +22,7 @@ const version = config.app.version;
 const commitSha = config.app.lastCommitSha.slice(0, 7);
 
 const { tracker } = useTracker();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const toolStore = useToolStore();
 const { favoriteTools, toolsByCategory } = storeToRefs(toolStore);
@@ -82,6 +82,21 @@ const tools = computed<ToolCategory[]>(() => [
     </template>
 
     <template #content>
+      <header v-if="!isEmbedded" class="matrix-brand-bar">
+        <a class="matrix-brand" href="https://www.gotoolmatrix.com/">
+          <span class="matrix-brand-mark">S</span>
+          <strong>Smart Tool Matrix</strong>
+        </a>
+        <span class="matrix-brand-section">Developer Tools</span>
+        <a class="matrix-main-return" href="https://www.gotoolmatrix.com/">
+          <span aria-hidden="true">←</span>
+          <span class="matrix-main-return-long">{{ locale.startsWith('zh') ? '返回主站' : 'Back to main site' }}</span>
+          <span class="matrix-main-return-short">{{ locale.startsWith('zh') ? '主站' : 'Main' }}</span>
+        </a>
+        <RouterLink class="matrix-brand-home" to="/">
+          {{ locale.startsWith('zh') ? '开发者工具' : 'All developer tools' }}
+        </RouterLink>
+      </header>
       <div flex items-center justify-center gap-2>
         <c-button
           circle
@@ -154,6 +169,36 @@ const tools = computed<ToolCategory[]>(() => [
     padding-left: 30px;
     padding-right: 30px;
   }
+}
+
+.matrix-brand-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 64px;
+  margin: -20px -20px 16px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--n-border-color);
+  background: color-mix(in srgb, var(--n-color) 86%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.matrix-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.matrix-brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: #fff; font-weight: 800; background: linear-gradient(135deg, #2563eb, #0891b2); }
+.matrix-brand-section { padding: 5px 10px; border: 1px solid var(--n-border-color); border-radius: 999px; color: var(--n-text-color-3); font-size: 12px; font-weight: 700; }
+.matrix-brand-home { margin-left: auto; color: var(--n-text-color-3); font-size: 14px; font-weight: 650; text-decoration: none; }
+.matrix-brand-home:hover { color: #3b82f6; }
+.matrix-main-return { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid color-mix(in srgb, #3b82f6 48%, var(--n-border-color)); border-radius: 12px; color: #3b82f6; background: color-mix(in srgb, #3b82f6 10%, transparent); font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; }
+.matrix-main-return:hover { border-color: #3b82f6; background: color-mix(in srgb, #3b82f6 16%, transparent); }
+.matrix-main-return-short { display: none; }
+
+@media (max-width: 640px) {
+  .matrix-brand-section { display: none; }
+  .matrix-main-return-long { display: none; }
+  .matrix-main-return-short { display: inline; }
 }
 
 .footer {

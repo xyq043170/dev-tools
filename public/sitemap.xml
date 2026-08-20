@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dev-tools-blue.vercel.app/</loc><lastmod>2026-07-24</lastmod><priority>1.0</priority></url>
-  <url><loc>https://dev-tools-blue.vercel.app/json-prettify</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://dev-tools-blue.vercel.app/base64-string-converter</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://dev-tools-blue.vercel.app/uuid-generator</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://dev-tools-blue.vercel.app/jwt-parser</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://dev-tools-blue.vercel.app/regex-tester</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://dev-tools-blue.vercel.app/date-converter</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/</loc><lastmod>2026-07-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/json-prettify</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/base64-string-converter</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/uuid-generator</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/jwt-parser</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/regex-tester</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.gotoolmatrix.com/developer/date-converter</loc><lastmod>2026-07-24</lastmod><priority>0.8</priority></url>
 </urlset>

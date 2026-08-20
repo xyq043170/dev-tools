@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gotoolmatrix.com/developer/sitemap.xml
+Sitemap: https://www.gotoolmatrix.com/developer/sitemap.xml
